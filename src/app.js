@@ -229,6 +229,25 @@ function renderAll() {
 }
 
 function bindEvents() {
+  el("toggleGuideBtn").addEventListener("click", () => {
+    const p = el("guidePanel");
+    const open = p.style.display === "none";
+    p.style.display = open ? "block" : "none";
+    el("toggleGuideBtn").textContent = open ? "Hide Guide" : "Show Guide";
+  });
+  el("tabOrgBtn").addEventListener("click", () => {
+    el("tabOrgBtn").classList.add("active");
+    el("tabPlyBtn").classList.remove("active");
+    el("guideOrg").style.display = "block";
+    el("guidePly").style.display = "none";
+  });
+  el("tabPlyBtn").addEventListener("click", () => {
+    el("tabPlyBtn").classList.add("active");
+    el("tabOrgBtn").classList.remove("active");
+    el("guidePly").style.display = "block";
+    el("guideOrg").style.display = "none";
+  });
+
   el("clubNameInput").addEventListener("input", (e) => {
     state.clubName = e.target.value;
     saveState();

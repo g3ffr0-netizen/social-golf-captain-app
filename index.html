@@ -14,6 +14,42 @@
 
   <main>
     <section class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="margin:0;">📖 How It Works (Step-by-Step Guide)</h2>
+        <button id="toggleGuideBtn" class="btn sec" type="button">Show Guide</button>
+      </div>
+      <div id="guidePanel" class="guide-panel" style="display:none;">
+        <div class="guide-tabs">
+          <button id="tabOrgBtn" class="guide-tab active" type="button">📋 Organiser / Captain</button>
+          <button id="tabPlyBtn" class="guide-tab" type="button">⛳ Players</button>
+        </div>
+
+        <div id="guideOrg" class="guide-body">
+          <ol class="guide-steps">
+            <li><strong>Set Up Today's Comp (30 sec):</strong> Type your club name, pick <strong>9 or 18 Holes</strong>, and choose one of the <strong>10 Formats</strong> (read the yellow Rules Card out loud on the 1st tee!).</li>
+            <li><strong>Build Your Roster &amp; Collect Kitty:</strong> Scroll to <strong>Kitty &amp; Players</strong>, set the entry fee (e.g. <code>$15</code>), add each mate or Ambrose team with their handicap, and tap <strong>💵 Unpaid → ✅ Paid</strong> as cash/PayID lands. <em>(Playing Ambrose? Tap <strong>🤝 Team HC</strong> to auto-calculate team handicap!)</em></li>
+            <li><strong>Score Hole-by-Hole (Works Offline!):</strong> Tap <strong>H1…H18</strong> and hit <strong>+ / −</strong> for each player/team. For <em>Wolf</em> or <em>Bingo Bango Bongo</em>, enter points won on that hole. For <em>Worst-Ball Ambrose</em>, hit <strong>💀 Cancel HIO</strong> if someone's hole-in-one gets wiped by a mate's shank!</li>
+            <li><strong>Update Handicaps for Next Game:</strong> After 9 or 18 holes, tap <strong>📉 Auto-Adjust Social HCs</strong> — hot shooters get trimmed automatically (<code>-1</code> to <code>-3</code>) and tough rounds get <code>+1</code> back, saved right on your phone.</li>
+            <li><strong>19th Hole Pub Presentation (1 Tap!):</strong> Type the <strong>NTP</strong> and <strong>Longest Drive</strong> winners, then hit <strong>📋 Copy WhatsApp Pub Presentation Card</strong> and paste straight into the club group chat (includes 1st/2nd/3rd, <strong>NAGA</strong> wooden spoon, and exact cash payouts!).</li>
+          </ol>
+        </div>
+
+        <div id="guidePly" class="guide-body" style="display:none;">
+          <ol class="guide-steps">
+            <li><strong>Check Today's Rules on the 1st Tee:</strong> Look at the yellow <strong>Rules &amp; Captain's Tip</strong> box at the top so everyone agrees on the format before hitting off — especially novelty games like <em>Worst-Ball Ambrose</em>, <em>Wolf</em>, <em>Yellow Ball</em>, or <em>Bingo Bango Bongo</em>!</li>
+            <li><strong>Enter Your Score Each Hole:</strong> Select the current hole (<strong>H1–H18</strong>) and tap <strong>+</strong> (starts automatically at Par so it's super fast!). For <em>Stableford</em> or <em>3-Club</em>, just enter your gross strokes — the app calculates your daily handicap strokes and points automatically.</li>
+            <li><strong>No Reception? No Worries:</strong> Social Golf Captain runs <strong>100% offline</strong> on your phone — scores, kitty, and handicaps save automatically even with zero signal out on the back nine.</li>
+            <li><strong>Watch the Leaderboard &amp; Kitty:</strong> Check live standings, active <strong>Skins carryovers</strong>, and exact cash splits anytime. At the end of the day, grab the <strong>WhatsApp Pub Card</strong> to see who took the cash and who won the 🥄 <strong>NAGA Wooden Spoon</strong>!</li>
+          </ol>
+        </div>
+
+        <div class="guide-foot">
+          💡 <strong>Tip:</strong> Tap <strong>New Round</strong> before your next outing to wipe old hole scores while keeping your player roster, club name, and updated social handicaps intact!
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
       <h2>1. Game Format &amp; Club Setup</h2>
       <div class="row" style="margin-bottom:8px;">
         <input id="clubNameInput" class="grow" type="text" placeholder="Social club name" aria-label="Club name" />

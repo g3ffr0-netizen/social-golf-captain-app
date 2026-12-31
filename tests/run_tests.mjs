@@ -62,10 +62,12 @@ const pub = buildPubPresentationText("Sunday Social", "worst_ball_ambrose", lb.r
 assert.ok(pub.includes("Hole-in-Ones Cancelled"));
 assert.ok(pub.includes("$60"));
 
-// 9. Zero external CDN guard across HTML/JS/CSS
+// 9. Zero external CDN guard & Step-by-Step Guide presence check
 for (const rel of ["index.html", "styles.css", "src/app.js", "src/engine.js"]) {
   const txt = fs.readFileSync(path.join(ROOT, rel), "utf8");
   assert.ok(!/https?:\/\/(cdn|unpkg|fonts\.googleapis|cdnjs)/i.test(txt), `External CDN found in ${rel}`);
 }
+const htmlTxt = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+assert.ok(htmlTxt.includes("guideOrg") && htmlTxt.includes("guidePly"), "Missing Organiser/Player step-by-step guide!");
 
-console.log("ALL 9 SOCIAL GOLF CAPTAIN TESTS PASSED!");
+console.log("ALL 10 SOCIAL GOLF CAPTAIN TESTS PASSED!");
