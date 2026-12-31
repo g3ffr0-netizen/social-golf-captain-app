@@ -69,5 +69,6 @@ for (const rel of ["index.html", "styles.css", "src/app.js", "src/engine.js"]) {
 }
 const htmlTxt = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 assert.ok(htmlTxt.includes("guideOrg") && htmlTxt.includes("guidePly"), "Missing Organiser/Player step-by-step guide!");
+assert.ok(htmlTxt.includes("btnShareFeedback") && htmlTxt.includes("fbNoteInput"), "Missing Road-Test Feedback card!");
 
-console.log("ALL 10 SOCIAL GOLF CAPTAIN TESTS PASSED!");
+console.log("ALL 11 SOCIAL GOLF CAPTAIN TESTS PASSED!");

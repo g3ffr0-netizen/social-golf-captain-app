@@ -124,6 +124,21 @@
       <button id="copyPubBtn" class="btn gold" style="width:100%;" type="button">📋 Copy WhatsApp Pub Presentation Card</button>
       <pre id="pubPreview" class="pub-preview"></pre>
     </section>
+
+    <section class="card">
+      <h2>💬 Road-Test Feedback &amp; Club Ideas</h2>
+      <p style="font-size:0.84rem;color:#94a3b8;margin:0 0 10px;">Testing this with your social club? Tap a rating, jot down any local club rules, payout tweaks, or novelty formats you'd love added, and text it straight back!</p>
+      <div class="row" id="fbRatingRow" style="margin-bottom:8px;">
+        <button class="btn sec fb-rate" data-rate="🔥 Love It!" type="button" style="flex:1;">🔥 Love It!</button>
+        <button class="btn sec fb-rate" data-rate="👍 Handy" type="button" style="flex:1;">👍 Handy</button>
+        <button class="btn sec fb-rate" data-rate="🤔 Idea / Tweak" type="button" style="flex:1;">🤔 Idea / Tweak</button>
+      </div>
+      <textarea id="fbNoteInput" rows="3" placeholder="e.g., Club name, favourite format, or anything our organiser needs..." style="width:100%;margin-bottom:8px;padding:10px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font:inherit;"></textarea>
+      <div class="row">
+        <button id="btnShareFeedback" class="btn" style="flex:1;" type="button">📤 Text / Share Feedback</button>
+        <button id="btnCopyFeedback" class="btn sec" style="flex:1;" type="button">📋 Copy Feedback</button>
+      </div>
+    </section>
   </main>
 
   <div id="toast" class="toast"></div>

@@ -360,6 +360,53 @@ function bindEvents() {
     renderAll();
     showToast("🏌️ Fresh scorecard ready!");
   });
+
+  // Road-Test Feedback & Club Ideas
+  let selectedRating = "🔥 Love It!";
+  document.querySelectorAll(".fb-rate").forEach((b) => {
+    b.addEventListener("click", () => {
+      selectedRating = b.dataset.rate || "🔥 Love It!";
+      document.querySelectorAll(".fb-rate").forEach((x) => {
+        x.style.borderColor = x === b ? "#f59e0b" : "";
+        x.style.color = x === b ? "#fde68a" : "";
+      });
+    });
+  });
+
+  function buildFeedbackText() {
+    const note = (el("fbNoteInput").value || "").trim() || "(No extra notes)";
+    const fmt = FORMATS.find((f) => f.id === state.formatId)?.name || state.formatId;
+    return `⛳ Social Golf Captain Feedback\nRating: ${selectedRating}\nClub: ${state.clubName}\nFormat tried: ${fmt} (${state.holesCount} holes)\nNotes: ${note}`;
+  }
+
+  el("btnShareFeedback").addEventListener("click", async () => {
+    const text = buildFeedbackText();
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "⛳ Social Golf Captain Feedback", text });
+        showToast("✅ Feedback shared — legend!");
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("📋 Feedback copied — paste straight into SMS or WhatsApp!");
+    } catch {
+      showToast("Copy your notes above and text them back!");
+    }
+  });
+
+  el("btnCopyFeedback").addEventListener("click", async () => {
+    const text = buildFeedbackText();
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("📋 Feedback copied — paste into SMS or WhatsApp!");
+    } catch {
+      showToast("Could not auto-copy — select and copy your note!");
+    }
+  });
 }
 
 function showToast(msg) {
