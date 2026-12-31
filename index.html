@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Golf Captain — 10 Classic &amp; Novelty Formats</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>⛳ Social Golf Captain</h1>
+    <p>10 Aussie &amp; Novelty Formats · Offline Scorecard · Kitty Splitter · 1-Tap Pub Card</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Game Format &amp; Club Setup</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="clubNameInput" class="grow" type="text" placeholder="Social club name" aria-label="Club name" />
+        <select id="holesSelect" aria-label="Holes count">
+          <option value="9">9 Holes</option>
+          <option value="18">18 Holes</option>
+        </select>
+      </div>
+      <div class="row">
+        <select id="formatSelect" class="grow" aria-label="Game format"></select>
+        <button id="ambroseCalcBtn" class="btn sec" type="button">🤝 Team HC</button>
+      </div>
+      <div class="rule-box">
+        <span id="formatBadge" class="badge"></span>
+        <div id="formatRule"></div>
+        <div id="formatTip" class="tip"></div>
+      </div>
+      <div id="worstBallBox" class="worst-box" style="display:none;">
+        <span>😈 <strong>Worst-Ball Rule:</strong> Partner jarred a Hole-in-One? Bad luck — play the worst ball!</span>
+        <button id="hioCancelBtn" class="btn red" type="button">💀 Cancel HIO</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span id="activeHoleTitle">Hole 1 · Par 4</span>
+        <button id="clearScoresBtn" class="pill-btn danger" type="button">New Round</button>
+      </h2>
+      <div id="holeStrip" class="hole-strip"></div>
+      <div id="entryHint" style="font-size:0.82rem;color:#94a3b8;margin-bottom:6px;"></div>
+      <div id="scoreEntryList"></div>
+    </section>
+
+    <section class="card">
+      <h2>🏆 Live Leaderboard</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="rank-col">#</th>
+            <th>Player / Team</th>
+            <th class="num-col">Gross</th>
+            <th class="num-col">Score</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+      <div id="skinsCarryNote" class="note-bar"></div>
+    </section>
+
+    <section class="card">
+      <h2>💰 Kitty, Players &amp; Rolling Handicaps</h2>
+      <div class="row" style="margin-bottom:10px;">
+        <label style="font-size:0.85rem;color:#94a3b8;">Entry Fee ($):</label>
+        <input id="entryFeeInput" type="number" min="0" step="5" style="width:84px;" aria-label="Entry fee" />
+        <button id="autoHcBtn" class="btn sec" type="button">📉 Auto-Adjust Social HCs</button>
+      </div>
+      <div id="kittySummary"></div>
+      <form id="addPlayerForm" class="row" style="margin-bottom:8px;">
+        <input id="newPlayerName" class="grow" type="text" placeholder="Add mate or team..." aria-label="Player name" />
+        <input id="newPlayerHc" type="number" min="0" max="45" value="18" style="width:74px;" aria-label="Handicap" />
+        <button class="btn" type="submit">+ Add</button>
+      </form>
+      <div id="rosterList"></div>
+    </section>
+
+    <section class="card">
+      <h2>🍻 19th Hole Pub Presentation Card</h2>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="ntpInput" class="grow" type="text" placeholder="🎯 Nearest the Pin winner..." aria-label="NTP winner" />
+        <input id="ldInput" class="grow" type="text" placeholder="🚀 Longest Drive winner..." aria-label="Longest Drive winner" />
+      </div>
+      <button id="copyPubBtn" class="btn gold" style="width:100%;" type="button">📋 Copy WhatsApp Pub Presentation Card</button>
+      <pre id="pubPreview" class="pub-preview"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
