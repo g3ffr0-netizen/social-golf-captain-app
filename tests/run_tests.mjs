@@ -13,6 +13,11 @@ import {
   calcNextSocialHandicap,
   calcKittyPayouts,
   buildPubPresentationText,
+  parseRosterText,
+  exportRosterCsv,
+  encodeGameInvite,
+  decodeGameInvite,
+  buildPlayerInviteMessage,
 } from "../src/engine.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -70,5 +75,33 @@ for (const rel of ["index.html", "styles.css", "src/app.js", "src/engine.js"]) {
 const htmlTxt = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 assert.ok(htmlTxt.includes("guideOrg") && htmlTxt.includes("guidePly"), "Missing Organiser/Player step-by-step guide!");
 assert.ok(htmlTxt.includes("btnShareFeedback") && htmlTxt.includes("fbNoteInput"), "Missing Road-Test Feedback card!");
+assert.ok(htmlTxt.includes("modePlayerBtn") && htmlTxt.includes("modeOrgBtn") && htmlTxt.includes("csvFileInput") && htmlTxt.includes("shareInviteBtn") && htmlTxt.includes("bigPlusBtn"), "Missing v3 2-Mode Froffie-Proof controls!");
 
-console.log("ALL 11 SOCIAL GOLF CAPTAIN TESTS PASSED!");
+// 10. CSV / Pasted Club Roster Database parser & exporter
+const imported = parseRosterText("Name,Handicap\nDazza, 18\nShazza - 22\nBazza\t14\nDazza, 18\nNewbie");
+assert.equal(imported.length, 4);
+assert.equal(imported[0].name, "Dazza"); assert.equal(imported[0].hc, 18);
+assert.equal(imported[1].name, "Shazza"); assert.equal(imported[1].hc, 22);
+assert.equal(imported[2].name, "Bazza"); assert.equal(imported[2].hc, 14);
+assert.equal(imported[3].name, "Newbie"); assert.equal(imported[3].hc, 18);
+const csvOut = exportRosterCsv(imported);
+assert.ok(csvOut.startsWith("Name,Handicap\n") && csvOut.includes('"Dazza",18'));
+
+// 11. 1-Tap Magic Game Invite Link round-trip + WhatsApp Profile Setup message
+const code = encodeGameInvite({
+  clubName: "Sunday Pub Social",
+  formatId: "worst_ball_ambrose",
+  holesCount: 18,
+  entryFee: 20,
+  players: imported,
+});
+const decoded = decodeGameInvite(code);
+assert.equal(decoded.clubName, "Sunday Pub Social");
+assert.equal(decoded.formatId, "worst_ball_ambrose");
+assert.equal(decoded.holesCount, 18);
+assert.equal(decoded.entryFee, 20);
+assert.equal(decoded.players.length, 4);
+const msg = buildPlayerInviteMessage("Sunday Pub Social", "worst_ball_ambrose", 18, 20, `https://example.com/?game=${code}`);
+assert.ok(msg.includes("Player Profile") && msg.includes("Worst-Ball Ambrose") && msg.includes(code));
+
+console.log("ALL 14 SOCIAL GOLF CAPTAIN v3 TESTS PASSED!");

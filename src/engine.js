@@ -335,3 +335,133 @@ export function buildPubPresentationText(clubName, formatId, lbRows, kitty, nove
   lines.push(`Built with Social Golf Captain 🍻`);
   return lines.join("\n");
 }
+
+/**
+ * Parse a club organiser's CSV or pasted roster list into [{ name, hc }].
+ * Accepts "Dazza, 18", "Dazza\t18", "Dazza - 18", or just "Dazza" (default HC 18).
+ * Automatically skips header rows like "Name,Handicap".
+ */
+export function parseRosterText(rawText) {
+  const lines = String(rawText || "").split(/\r?\n/);
+  const out = [];
+  const seen = new Set();
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    let parts = line.split(/[,\t;]+/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length === 1 && /\s+[-–—]\s+/.test(line)) {
+      parts = line.split(/\s+[-–—]\s+/).map((s) => s.trim()).filter(Boolean);
+    }
+    const name = (parts[0] || "").replace(/^["']|["']$/g, "").trim();
+    if (!name) continue;
+    // Skip CSV header rows
+    if (/^(name|player|member|golfer)$/i.test(name)) continue;
+    const hcNum = parts.length >= 2 ? Number(String(parts[1]).replace(/[^0-9.-]/g, "")) : 18;
+    const hc = Number.isFinite(hcNum) ? Math.max(0, Math.min(45, Math.round(hcNum * 10) / 10)) : 18;
+    const key = name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ name, hc });
+  }
+  return out;
+}
+
+/**
+ * Export current club roster + updated rolling handicaps back to CSV.
+ */
+export function exportRosterCsv(players) {
+  const rows = ["Name,Handicap"];
+  (players || []).forEach((p) => {
+    const safeName = String(p.name || "").replace(/"/g, '""');
+    rows.push(`"${safeName}",${Number(p.hc) || 0}`);
+  });
+  return rows.join("\n");
+}
+
+/**
+ * Compact URL-safe base64 encoder/decoder for 1-tap Organiser -> Player Magic Game Links.
+ * Zero server required; works in both browser and Node.js.
+ */
+export function encodeGameInvite(payload) {
+  const compact = {
+    c: String(payload.clubName || "Social Golf Club").slice(0, 60),
+    f: String(payload.formatId || "stableford"),
+    h: Number(payload.holesCount) === 9 ? 9 : 18,
+    e: Math.max(0, Number(payload.entryFee) || 0),
+    r: (payload.players || []).slice(0, 60).map((p) => [String(p.name || "").slice(0, 28), Number(p.hc) || 0]),
+  };
+  const json = JSON.stringify(compact);
+  let b64;
+  if (typeof Buffer !== "undefined") {
+    b64 = Buffer.from(json, "utf8").toString("base64");
+  } else {
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    b64 = btoa(bin);
+  }
+  return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function decodeGameInvite(code) {
+  try {
+    if (!code || typeof code !== "string") return null;
+    const norm = code.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = norm + "=".repeat((4 - (norm.length % 4)) % 4);
+    let json;
+    if (typeof Buffer !== "undefined") {
+      json = Buffer.from(pad, "base64").toString("utf8");
+    } else {
+      const bin = atob(pad);
+      const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+      json = new TextDecoder().decode(bytes);
+    }
+    const obj = JSON.parse(json);
+    if (!obj || typeof obj !== "object") return null;
+    const players = Array.isArray(obj.r)
+      ? obj.r
+          .filter((pair) => Array.isArray(pair) && pair[0])
+          .map((pair, idx) => ({
+            id: `p_inv_${idx + 1}`,
+            name: String(pair[0]),
+            hc: Math.max(0, Math.min(45, Number(pair[1]) || 0)),
+            paid: true,
+            playing: true,
+            scores: {},
+            hioCancelled: 0,
+          }))
+      : [];
+    return {
+      clubName: String(obj.c || "Social Golf Club"),
+      formatId: getFormat(obj.f).id,
+      holesCount: Number(obj.h) === 9 ? 9 : 18,
+      entryFee: Math.max(0, Number(obj.e) || 0),
+      players,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Ready-to-paste WhatsApp invite message for players (includes 3-step Profile Setup + Magic Link).
+ */
+export function buildPlayerInviteMessage(clubName, formatId, holesCount, entryFee, inviteUrl) {
+  const fmt = getFormat(formatId);
+  const feeLine = Number(entryFee) > 0 ? `💰 Entry / Kitty: $${entryFee}\n` : "";
+  return [
+    `⛳ ${clubName || "Social Golf Club"} — Today's Comp!`,
+    `🏆 Format: ${fmt.name} (${holesCount} Holes)`,
+    feeLine ? feeLine.trim() : null,
+    `📜 Rule: ${fmt.shortRule}`,
+    ``,
+    `📱 Quick Setup (10 secs — works offline on the course!):`,
+    `1️⃣ Tap the link below`,
+    `2️⃣ Tap your name once to save your Player Profile`,
+    `3️⃣ Tap Big + / − each hole — easy as! 🍻`,
+    ``,
+    inviteUrl,
+  ]
+    .filter((x) => x !== null)
+    .join("\n");
+}

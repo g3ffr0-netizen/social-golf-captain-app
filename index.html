@@ -3,137 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Golf Captain — 10 Classic &amp; Novelty Formats</title>
+  <title>Social Golf Captain — Simple 2-Mode Aussie Golf App</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
-    <h1>⛳ Social Golf Captain</h1>
-    <p>10 Aussie &amp; Novelty Formats · Offline Scorecard · Kitty Splitter · 1-Tap Pub Card</p>
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <h1>⛳ Social Golf Captain</h1>
+        <p id="headerSub">Simple Offline Golf · Player Mode &amp; Organiser Desk</p>
+      </div>
+      <button id="toggleGuideBtn" class="pill-btn" type="button">📖 Guide</button>
+    </div>
   </header>
 
+  <!-- BIG 2-BUTTON ROLE SWITCHER -->
+  <nav class="mode-bar" aria-label="Choose mode">
+    <button id="modePlayerBtn" class="mode-tab player-tab active" type="button">
+      <span>⛳ I'M A PLAYER</span>
+      <small>Tap Name → Big + / − Score</small>
+    </button>
+    <button id="modeOrgBtn" class="mode-tab org-tab" type="button">
+      <span>📋 ORGANISER</span>
+      <small>Database · Format · Invite · Kitty</small>
+    </button>
+  </nav>
+
   <main>
-    <section class="card">
+    <!-- COLLAPSIBLE STEP-BY-STEP GUIDE -->
+    <section id="guideCard" class="card" style="display:none;">
       <div class="row" style="justify-content:space-between;">
-        <h2 style="margin:0;">📖 How It Works (Step-by-Step Guide)</h2>
-        <button id="toggleGuideBtn" class="btn sec" type="button">Show Guide</button>
+        <h2 style="margin:0;">📖 How It Works (Easy 3-Step Guide)</h2>
+        <button id="closeGuideBtn" class="pill-btn" type="button">✕ Close</button>
       </div>
-      <div id="guidePanel" class="guide-panel" style="display:none;">
+      <div id="guidePanel" class="guide-panel">
         <div class="guide-tabs">
-          <button id="tabOrgBtn" class="guide-tab active" type="button">📋 Organiser / Captain</button>
-          <button id="tabPlyBtn" class="guide-tab" type="button">⛳ Players</button>
+          <button id="tabPlyBtn" class="guide-tab active" type="button">⛳ For Players (10 Sec Setup)</button>
+          <button id="tabOrgBtn" class="guide-tab" type="button">📋 For Organiser / Captain</button>
         </div>
 
-        <div id="guideOrg" class="guide-body">
+        <div id="guidePly" class="guide-body">
           <ol class="guide-steps">
-            <li><strong>Set Up Today's Comp (30 sec):</strong> Type your club name, pick <strong>9 or 18 Holes</strong>, and choose one of the <strong>10 Formats</strong> (read the yellow Rules Card out loud on the 1st tee!).</li>
-            <li><strong>Build Your Roster &amp; Collect Kitty:</strong> Scroll to <strong>Kitty &amp; Players</strong>, set the entry fee (e.g. <code>$15</code>), add each mate or Ambrose team with their handicap, and tap <strong>💵 Unpaid → ✅ Paid</strong> as cash/PayID lands. <em>(Playing Ambrose? Tap <strong>🤝 Team HC</strong> to auto-calculate team handicap!)</em></li>
-            <li><strong>Score Hole-by-Hole (Works Offline!):</strong> Tap <strong>H1…H18</strong> and hit <strong>+ / −</strong> for each player/team. For <em>Wolf</em> or <em>Bingo Bango Bongo</em>, enter points won on that hole. For <em>Worst-Ball Ambrose</em>, hit <strong>💀 Cancel HIO</strong> if someone's hole-in-one gets wiped by a mate's shank!</li>
-            <li><strong>Update Handicaps for Next Game:</strong> After 9 or 18 holes, tap <strong>📉 Auto-Adjust Social HCs</strong> — hot shooters get trimmed automatically (<code>-1</code> to <code>-3</code>) and tough rounds get <code>+1</code> back, saved right on your phone.</li>
-            <li><strong>19th Hole Pub Presentation (1 Tap!):</strong> Type the <strong>NTP</strong> and <strong>Longest Drive</strong> winners, then hit <strong>📋 Copy WhatsApp Pub Presentation Card</strong> and paste straight into the club group chat (includes 1st/2nd/3rd, <strong>NAGA</strong> wooden spoon, and exact cash payouts!).</li>
+            <li><strong>First Game Only (10 Seconds):</strong> Tap the invite link your organiser sent in WhatsApp, then tap your name from the club list (or type your Name &amp; Handicap once). Your phone remembers your <strong>Player Profile</strong> forever!</li>
+            <li><strong>Every Sunday Morning (1 Tap!):</strong> Tap today's WhatsApp link → it automatically loads today's format, 1-line rule, and hole count.</li>
+            <li><strong>On the Course (1-Handed!):</strong> Tap the giant <strong>+</strong> or <strong>−</strong> button for your score, then hit <strong>Next Hole →</strong>. Works <strong>100% offline</strong> even with zero signal!</li>
+            <li><strong>Marking for Your Cart?</strong> Tap <strong>👥 Score My 4-Ball</strong> below the big score box to enter your mates' scores too.</li>
           </ol>
         </div>
 
-        <div id="guidePly" class="guide-body" style="display:none;">
+        <div id="guideOrg" class="guide-body" style="display:none;">
           <ol class="guide-steps">
-            <li><strong>Check Today's Rules on the 1st Tee:</strong> Look at the yellow <strong>Rules &amp; Captain's Tip</strong> box at the top so everyone agrees on the format before hitting off — especially novelty games like <em>Worst-Ball Ambrose</em>, <em>Wolf</em>, <em>Yellow Ball</em>, or <em>Bingo Bango Bongo</em>!</li>
-            <li><strong>Enter Your Score Each Hole:</strong> Select the current hole (<strong>H1–H18</strong>) and tap <strong>+</strong> (starts automatically at Par so it's super fast!). For <em>Stableford</em> or <em>3-Club</em>, just enter your gross strokes — the app calculates your daily handicap strokes and points automatically.</li>
-            <li><strong>No Reception? No Worries:</strong> Social Golf Captain runs <strong>100% offline</strong> on your phone — scores, kitty, and handicaps save automatically even with zero signal out on the back nine.</li>
-            <li><strong>Watch the Leaderboard &amp; Kitty:</strong> Check live standings, active <strong>Skins carryovers</strong>, and exact cash splits anytime. At the end of the day, grab the <strong>WhatsApp Pub Card</strong> to see who took the cash and who won the 🥄 <strong>NAGA Wooden Spoon</strong>!</li>
+            <li><strong>Import Your Club Database Once:</strong> Tap <strong>📋 ORGANISER</strong> → upload your existing <code>.csv</code> / Excel list or paste <code>Name, Handicap</code> (one per line). Saved permanently on your phone!</li>
+            <li><strong>Set Up Today's Comp (15 Seconds):</strong> Pick the <strong>Format</strong> (10 classic &amp; novelty games including <em>Worst-Ball Ambrose</em>), <strong>9 or 18 Holes</strong>, and <strong>Entry Fee ($)</strong>, and tick who's playing &amp; paid.</li>
+            <li><strong>Send 1-Tap Invite to Group Chat:</strong> Hit <strong>📤 Send Today's Game &amp; Profile Link</strong> and paste into WhatsApp — every player gets today's rules + their name ready to pick in 1 tap!</li>
+            <li><strong>19th Hole Pub Presentation:</strong> Tap <strong>📉 Auto-Adjust Social HCs</strong> (and <strong>⬇ Export CSV</strong> to save updated handicaps), type NTP / Longest Drive, and hit <strong>📋 Copy WhatsApp Pub Card</strong>!</li>
           </ol>
         </div>
 
         <div class="guide-foot">
-          💡 <strong>Tip:</strong> Tap <strong>New Round</strong> before your next outing to wipe old hole scores while keeping your player roster, club name, and updated social handicaps intact!
+          💡 <strong>Tip:</strong> Zero logins, zero passwords, zero monthly fees — works 100% offline out on the back nine!
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>1. Game Format &amp; Club Setup</h2>
-      <div class="row" style="margin-bottom:8px;">
-        <input id="clubNameInput" class="grow" type="text" placeholder="Social club name" aria-label="Club name" />
-        <select id="holesSelect" aria-label="Holes count">
-          <option value="9">9 Holes</option>
-          <option value="18">18 Holes</option>
-        </select>
-      </div>
-      <div class="row">
-        <select id="formatSelect" class="grow" aria-label="Game format"></select>
-        <button id="ambroseCalcBtn" class="btn sec" type="button">🤝 Team HC</button>
-      </div>
-      <div class="rule-box">
-        <span id="formatBadge" class="badge"></span>
-        <div id="formatRule"></div>
-        <div id="formatTip" class="tip"></div>
-      </div>
-      <div id="worstBallBox" class="worst-box" style="display:none;">
-        <span>😈 <strong>Worst-Ball Rule:</strong> Partner jarred a Hole-in-One? Bad luck — play the worst ball!</span>
-        <button id="hioCancelBtn" class="btn red" type="button">💀 Cancel HIO</button>
-      </div>
-    </section>
+    <!-- ========================================================= -->
+    <!-- MODE 1: FROFFIE-PROOF PLAYER VIEW (DEFAULT, ZERO CLUTTER) -->
+    <!-- ========================================================= -->
+    <div id="playerView">
+      <!-- PLAYER PROFILE PICKER / CHIP -->
+      <section class="card" id="profileSetupCard">
+        <h2>👋 Who's Playing? (Set Your Profile Once)</h2>
+        <p style="font-size:0.86rem;color:#94a3b8;margin:0 0 8px;">Tap your name below — your phone saves your profile so every Sunday is just 1 tap!</p>
+        <div id="profilePickGrid" class="profile-pick-grid"></div>
+        <form id="quickSelfForm" class="row" style="margin-top:12px;">
+          <input id="quickSelfName" class="grow" type="text" placeholder="Not on the list? Type your name..." aria-label="Your name" />
+          <input id="quickSelfHc" type="number" min="0" max="45" value="18" style="width:76px;" aria-label="Your handicap" />
+          <button class="btn" type="submit">Save Me</button>
+        </form>
+      </section>
 
-    <section class="card">
-      <h2>
-        <span id="activeHoleTitle">Hole 1 · Par 4</span>
-        <button id="clearScoresBtn" class="pill-btn danger" type="button">New Round</button>
-      </h2>
-      <div id="holeStrip" class="hole-strip"></div>
-      <div id="entryHint" style="font-size:0.82rem;color:#94a3b8;margin-bottom:6px;"></div>
-      <div id="scoreEntryList"></div>
-    </section>
-
-    <section class="card">
-      <h2>🏆 Live Leaderboard</h2>
-      <table>
-        <thead>
-          <tr>
-            <th class="rank-col">#</th>
-            <th>Player / Team</th>
-            <th class="num-col">Gross</th>
-            <th class="num-col">Score</th>
-          </tr>
-        </thead>
-        <tbody id="lbBody"></tbody>
-      </table>
-      <div id="skinsCarryNote" class="note-bar"></div>
-    </section>
-
-    <section class="card">
-      <h2>💰 Kitty, Players &amp; Rolling Handicaps</h2>
-      <div class="row" style="margin-bottom:10px;">
-        <label style="font-size:0.85rem;color:#94a3b8;">Entry Fee ($):</label>
-        <input id="entryFeeInput" type="number" min="0" step="5" style="width:84px;" aria-label="Entry fee" />
-        <button id="autoHcBtn" class="btn sec" type="button">📉 Auto-Adjust Social HCs</button>
+      <div id="profileActiveBar" class="profile-chip" style="display:none;margin-bottom:12px;">
+        <div>
+          <strong id="myProfileLabel" style="font-size:1rem;color:#bbf7d0;">⛳ Dazza</strong>
+          <small id="myProfileSub" style="display:block;color:#86efac;font-size:0.78rem;">Handicap 18 · Saved on this phone</small>
+        </div>
+        <button id="switchProfileBtn" class="pill-btn" type="button">Switch</button>
       </div>
-      <div id="kittySummary"></div>
-      <form id="addPlayerForm" class="row" style="margin-bottom:8px;">
-        <input id="newPlayerName" class="grow" type="text" placeholder="Add mate or team..." aria-label="Player name" />
-        <input id="newPlayerHc" type="number" min="0" max="45" value="18" style="width:74px;" aria-label="Handicap" />
-        <button class="btn" type="submit">+ Add</button>
-      </form>
-      <div id="rosterList"></div>
-    </section>
 
-    <section class="card">
-      <h2>🍻 19th Hole Pub Presentation Card</h2>
-      <div class="row" style="margin-bottom:10px;">
-        <input id="ntpInput" class="grow" type="text" placeholder="🎯 Nearest the Pin winner..." aria-label="NTP winner" />
-        <input id="ldInput" class="grow" type="text" placeholder="🚀 Longest Drive winner..." aria-label="Longest Drive winner" />
-      </div>
-      <button id="copyPubBtn" class="btn gold" style="width:100%;" type="button">📋 Copy WhatsApp Pub Presentation Card</button>
-      <pre id="pubPreview" class="pub-preview"></pre>
-    </section>
+      <!-- TODAY'S COMP BANNER (COMPACT) -->
+      <section class="card" style="margin-bottom:12px;">
+        <div class="row" style="justify-content:space-between;margin-bottom:4px;">
+          <strong id="plyClubTitle" style="font-size:1.05rem;color:#f8fafc;">Sunday Pub Social Golf</strong>
+          <span id="plyFormatBadge" class="badge" style="margin:0;">Classic</span>
+        </div>
+        <div id="plyFormatName" style="font-weight:800;color:#fde68a;font-size:0.95rem;">Stableford (Individual) · 18 Holes</div>
+        <div id="plyFormatRule" style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;line-height:1.4;"></div>
+        <div id="plyWorstBox" class="worst-box" style="display:none;">
+          <span>😈 <strong>Worst-Ball:</strong> Partner jarred a Hole-in-One? Cancel it!</span>
+          <button id="plyHioCancelBtn" class="btn red" type="button">💀 Cancel HIO</button>
+        </div>
+      </section>
 
+      <!-- GIANT 1-HANDED HOLE SCORER -->
+      <section class="big-hole-card" id="bigScorerCard" style="margin-bottom:12px;">
+        <div class="big-hole-nav">
+          <button id="prevHoleBtn" class="btn sec" type="button">← Prev</button>
+          <div>
+            <div id="bigHoleTitle" class="big-hole-title">Hole 1 · Par 4</div>
+            <div id="bigHoleSub" class="big-hole-sub">SI 7 · You get 1 shot</div>
+          </div>
+          <button id="nextHoleBtn" class="btn" type="button">Next →</button>
+        </div>
+
+        <div id="plyHoleStrip" class="hole-strip"></div>
+
+        <div id="bigPlayerPrompt" style="font-size:0.84rem;color:#94a3b8;margin-top:4px;">Tap + or − for your strokes on this hole</div>
+        <div class="big-stepper">
+          <button id="bigMinusBtn" class="big-step-btn" type="button" aria-label="Decrease score">−</button>
+          <div id="bigScoreVal" class="big-step-val">–</div>
+          <button id="bigPlusBtn" class="big-step-btn plus" type="button" aria-label="Increase score">+</button>
+        </div>
+        <div id="bigHoleResult" style="font-size:0.9rem;font-weight:800;color:#86efac;min-height:1.2em;"></div>
+
+        <div class="my-stats-bar">
+          <div class="stat-pill"><span>Thru</span><strong id="myThruVal">0 / 18</strong></div>
+          <div class="stat-pill"><span>Gross</span><strong id="myGrossVal">0</strong></div>
+          <div class="stat-pill"><span id="myMetricLbl">Points</span><strong id="myMetricVal">0</strong></div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button id="toggleGroupScoreBtn" class="pill-btn" style="width:100%;padding:9px;" type="button">👥 Score Mates in My 4-Ball (Optional)</button>
+          <div id="plyGroupScoreBox" style="display:none;margin-top:10px;text-align:left;">
+            <div id="plyGroupList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMPLE PLAYER LEADERBOARD -->
+      <section class="card" style="margin-bottom:12px;">
+        <h2>🏆 Leaderboard</h2>
+        <table>
+          <thead>
+            <tr>
+              <th class="rank-col">#</th>
+              <th>Player / Team</th>
+              <th class="num-col">Gross</th>
+              <th class="num-col">Score</th>
+            </tr>
+          </thead>
+          <tbody id="plyLbBody"></tbody>
+        </table>
+        <div id="plySkinsNote" class="note-bar"></div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: ORGANISER / CAPTAIN CONTROL DESK                  -->
+    <!-- ========================================================= -->
+    <div id="orgView" style="display:none;">
+      <section class="card" style="margin-bottom:12px;">
+        <h2>1. Today's Comp Setup</h2>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="clubNameInput" class="grow" type="text" placeholder="Social club name" aria-label="Club name" />
+          <select id="holesSelect" aria-label="Holes count">
+            <option value="9">9 Holes</option>
+            <option value="18">18 Holes</option>
+          </select>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <select id="formatSelect" class="grow" aria-label="Game format"></select>
+          <button id="ambroseCalcBtn" class="btn sec" type="button">🤝 Team HC</button>
+        </div>
+        <div class="row">
+          <label style="font-size:0.85rem;color:#94a3b8;">Entry / Kitty ($):</label>
+          <input id="entryFeeInput" type="number" min="0" step="5" style="width:84px;" aria-label="Entry fee" />
+          <button id="clearScoresBtn" class="pill-btn danger" style="margin-left:auto;" type="button">🧹 New Round</button>
+        </div>
+        <div class="rule-box">
+          <span id="formatBadge" class="badge"></span>
+          <div id="formatRule"></div>
+          <div id="formatTip" class="tip"></div>
+        </div>
+        <div id="worstBallBox" class="worst-box" style="display:none;">
+          <span>😈 <strong>Worst-Ball Rule:</strong> Partner jarred a Hole-in-One? Cancel it!</span>
+          <button id="hioCancelBtn" class="btn red" type="button">💀 Cancel HIO</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: CLUB DATABASE UPLOAD / PASTE + KITTY -->
+      <section class="card" style="margin-bottom:12px;">
+        <h2>
+          <span>2. Club Database &amp; Kitty</span>
+          <button id="exportCsvBtn" class="pill-btn" type="button">⬇ Export CSV</button>
+        </h2>
+        <p style="font-size:0.82rem;color:#94a3b8;margin:0 0 8px;">Upload your existing club Excel/CSV list once (or paste <code>Name, HC</code> below) — saved on your phone every week!</p>
+        <div class="row" style="margin-bottom:8px;">
+          <label class="btn sec" style="cursor:pointer;">
+            📂 Upload CSV File
+            <input id="csvFileInput" type="file" accept=".csv,.txt,text/csv,text/plain" style="display:none;" />
+          </label>
+          <button id="togglePasteRosterBtn" class="btn sec" type="button">📋 Paste Player List</button>
+          <button id="autoHcBtn" class="btn sec" type="button">📉 Auto-Adjust HCs</button>
+        </div>
+        <div id="pasteRosterBox" style="display:none;margin-bottom:10px;">
+          <textarea id="pasteRosterInput" rows="4" placeholder="Paste from Excel, Notes or WhatsApp (one per line):&#10;Dazza, 18&#10;Shazza, 22&#10;Bazza, 14"></textarea>
+          <div class="row" style="margin-top:6px;">
+            <button id="importMergeBtn" class="btn" type="button">+ Add to Roster</button>
+            <button id="importReplaceBtn" class="btn gold" type="button">Replace Full Roster</button>
+          </div>
+        </div>
+
+        <div id="kittySummary"></div>
+
+        <form id="addPlayerForm" class="row" style="margin-bottom:8px;">
+          <input id="newPlayerName" class="grow" type="text" placeholder="Add single player or team..." aria-label="Player name" />
+          <input id="newPlayerHc" type="number" min="0" max="45" value="18" style="width:74px;" aria-label="Handicap" />
+          <button class="btn" type="submit">+ Add</button>
+        </form>
+        <div id="rosterList"></div>
+      </section>
+
+      <!-- STEP 3: 1-TAP MAGIC INVITE LINK TO PLAYERS -->
+      <section class="card" style="margin-bottom:12px;border-color:var(--green);">
+        <h2>3. Send Today's Comp to Players (1 Tap!)</h2>
+        <p style="font-size:0.84rem;color:#cbd5e1;margin:0 0 10px;">Generates a <strong>1-tap Magic Link</strong> with today's format, rules, and your club player list + easy 3-step profile instructions ready for WhatsApp!</p>
+        <div class="row">
+          <button id="shareInviteBtn" class="btn" style="flex:1;" type="button">📤 Send Today's Game &amp; Profile Link</button>
+          <button id="copyInviteBtn" class="btn gold" type="button">📋 Copy</button>
+        </div>
+        <pre id="invitePreview" class="pub-preview"></pre>
+      </section>
+
+      <!-- STEP 4: ORGANISER FULL SCORECARD & LEADERBOARD -->
+      <section class="card" style="margin-bottom:12px;">
+        <h2><span id="activeHoleTitle">4. Organiser Scorecard · Hole 1 · Par 4</span></h2>
+        <div id="holeStrip" class="hole-strip"></div>
+        <div id="entryHint" style="font-size:0.82rem;color:#94a3b8;margin-bottom:6px;"></div>
+        <div id="scoreEntryList"></div>
+      </section>
+
+      <section class="card" style="margin-bottom:12px;">
+        <h2>🏆 Club Leaderboard</h2>
+        <table>
+          <thead>
+            <tr>
+              <th class="rank-col">#</th>
+              <th>Player / Team</th>
+              <th class="num-col">Gross</th>
+              <th class="num-col">Score</th>
+            </tr>
+          </thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+        <div id="skinsCarryNote" class="note-bar"></div>
+      </section>
+
+      <section class="card" style="margin-bottom:12px;">
+        <h2>🍻 19th Hole Pub Presentation Card</h2>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="ntpInput" class="grow" type="text" placeholder="🎯 Nearest the Pin winner..." aria-label="NTP winner" />
+          <input id="ldInput" class="grow" type="text" placeholder="🚀 Longest Drive winner..." aria-label="Longest Drive winner" />
+        </div>
+        <button id="copyPubBtn" class="btn gold" style="width:100%;" type="button">📋 Copy WhatsApp Pub Presentation Card</button>
+        <pre id="pubPreview" class="pub-preview"></pre>
+      </section>
+    </div>
+
+    <!-- COMPACT ROAD-TEST FEEDBACK (SHARED AT BOTTOM) -->
     <section class="card">
       <h2>💬 Road-Test Feedback &amp; Club Ideas</h2>
-      <p style="font-size:0.84rem;color:#94a3b8;margin:0 0 10px;">Testing this with your social club? Tap a rating, jot down any local club rules, payout tweaks, or novelty formats you'd love added, and text it straight back!</p>
+      <p style="font-size:0.84rem;color:#94a3b8;margin:0 0 10px;">Testing this with your social club? Tap a rating, jot down any local club rules or ideas, and text it straight back!</p>
       <div class="row" id="fbRatingRow" style="margin-bottom:8px;">
         <button class="btn sec fb-rate" data-rate="🔥 Love It!" type="button" style="flex:1;">🔥 Love It!</button>
         <button class="btn sec fb-rate" data-rate="👍 Handy" type="button" style="flex:1;">👍 Handy</button>
         <button class="btn sec fb-rate" data-rate="🤔 Idea / Tweak" type="button" style="flex:1;">🤔 Idea / Tweak</button>
       </div>
-      <textarea id="fbNoteInput" rows="3" placeholder="e.g., Club name, favourite format, or anything our organiser needs..." style="width:100%;margin-bottom:8px;padding:10px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font:inherit;"></textarea>
+      <textarea id="fbNoteInput" rows="2" placeholder="e.g., Club name, favourite format, or anything our organiser needs..." style="margin-bottom:8px;"></textarea>
       <div class="row">
         <button id="btnShareFeedback" class="btn" style="flex:1;" type="button">📤 Text / Share Feedback</button>
         <button id="btnCopyFeedback" class="btn sec" style="flex:1;" type="button">📋 Copy Feedback</button>
