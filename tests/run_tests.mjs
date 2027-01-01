@@ -104,4 +104,10 @@ assert.equal(decoded.players.length, 4);
 const msg = buildPlayerInviteMessage("Sunday Pub Social", "worst_ball_ambrose", 18, 20, `https://example.com/?game=${code}`);
 assert.ok(msg.includes("Player Profile") && msg.includes("Worst-Ball Ambrose") && msg.includes(code));
 
-console.log("ALL 14 SOCIAL GOLF CAPTAIN v3 TESTS PASSED!");
+// 12. Full Airplane-Mode Offline PWA files present
+assert.ok(fs.existsSync(path.join(ROOT, "sw.js")), "Missing sw.js offline service worker");
+assert.ok(fs.existsSync(path.join(ROOT, "manifest.webmanifest")), "Missing PWA manifest");
+const swTxt = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+assert.ok(swTxt.includes("social-golf-captain-v3-1") && swTxt.includes("./src/engine.js"));
+
+console.log("ALL 15 SOCIAL GOLF CAPTAIN v3.1 TESTS PASSED!");

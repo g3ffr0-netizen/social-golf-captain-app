@@ -1,0 +1,9 @@
+{
+  "name": "Social Golf Captain",
+  "short_name": "Golf Captain",
+  "description": "10 Aussie & novelty social golf formats, 1-handed offline scorecard, rolling handicaps, kitty splitter & 1-tap WhatsApp pub card.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1622",
+  "theme_color": "#064e3b"
+}

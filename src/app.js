@@ -799,3 +799,7 @@ renderAll();
 if (loadedFromInvite) {
   showToast(`⛳ Loaded ${state.clubName} (${getFormat(state.formatId).name})!`);
 }
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
