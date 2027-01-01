@@ -104,10 +104,11 @@ assert.equal(decoded.players.length, 4);
 const msg = buildPlayerInviteMessage("Sunday Pub Social", "worst_ball_ambrose", 18, 20, `https://example.com/?game=${code}`);
 assert.ok(msg.includes("Player Profile") && msg.includes("Worst-Ball Ambrose") && msg.includes(code));
 
-// 12. Full Airplane-Mode Offline PWA files present
+// 12. Full Airplane-Mode Offline PWA files & Swing Lab cross-link present
 assert.ok(fs.existsSync(path.join(ROOT, "sw.js")), "Missing sw.js offline service worker");
 assert.ok(fs.existsSync(path.join(ROOT, "manifest.webmanifest")), "Missing PWA manifest");
 const swTxt = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-assert.ok(swTxt.includes("social-golf-captain-v3-1") && swTxt.includes("./src/engine.js"));
+assert.ok(swTxt.includes("social-golf-captain-v3-2") && swTxt.includes("./src/engine.js"));
+assert.ok(htmlTxt.includes('href="/swing-lab-phone-app/"') && htmlTxt.includes('id="linkSwingLab"'), "Missing Swing Lab cross-link");
 
-console.log("ALL 15 SOCIAL GOLF CAPTAIN v3.1 TESTS PASSED!");
+console.log("ALL 16 SOCIAL GOLF CAPTAIN v3.2 TESTS PASSED!");
